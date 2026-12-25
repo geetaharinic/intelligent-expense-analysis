@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense Analysis</title>
+</head>
+
+<body style="font-family:system-ui;max-width:650px;margin:40px auto;padding:0 16px">
+    <h1>Intelligent Expense Analysis</h1>
+    <p>Synthetic sample spending data.</p>
+
+    <form method="post">
+        <label for="category">Category:</label>
+        <select id="category" name="category">
+            {% for c in ['All', 'Food', 'Travel', 'Shopping', 'Bills'] %}
+            <option {% if c==selected %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Analyze</button>
+    </form>
+
+    <h2>Total: ₹{{ '%.2f'|format(total) }}</h2>
+    <p>Highest-spending category: <strong>{{ highest_category }}</strong></p>
+
+    <h2>Spending by Category</h2>
+    {% for category, amount in rows %}
+    <div style="margin:16px 0">
+        <strong>{{ category }}</strong>
+        <span> — ₹{{ '%.2f'|format(amount) }}</span>
+        <progress aria-label="{{ category }}" value="{{ amount }}" max="{{ total if total > 0 else 1 }}"
+            style="display:block;width:100%;height:20px">
+        </progress>
+    </div>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Spending Forecast</h2>
+    <p>Average expense: ₹{{ '%.2f'|format(average_expense) }}</p>
+    <p>Estimated cost of next 10 expenses:
+        <strong>₹{{ '%.2f'|format(estimated_next_10) }}</strong>
+    </p>
+    <small>Estimate based on the average of the selected records.</small>
+</body>
+
+</html>
